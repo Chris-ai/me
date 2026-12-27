@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=VT323&display=swap');
+
+:root {
+  --font-body: 'VT323', monospace;
+  --font-heading: 'Rubik Mono One', monospace;
+}
+h1, h2, h3, h4, h5, h6 { margin: 0; font-family: var(--font-heading); font-weight: 400 }
+h1 em { font-style: normal }
+* { box-sizing: border-box }
+body { overflow:hidden; margin: 0; background: #faf7f0; color: #292329; font: 22px var(--font-body) }
+
+button { color: inherit; background: none; padding: 10px 0; border: 0; font: 400 22px var(--font-body); cursor: pointer }
+button:hover, button[aria-pressed=true], em { color: #af503a }
+article { overflow:auto; min-height:0; align-self:safe center; max-height:100%; padding: 4vh 8% 6vh 0 }
+h1 { font-size: min(3.2vw, 68px); line-height: 1.15; letter-spacing: -.035em }
+p { max-width: 24em; font-size: clamp(21px, 1.8vw, 30px); line-height: 1.25; color: #625a59; margin: 2rem 0 }
+
+
+.avatar { flex-shrink: 0; border-radius: 50%; width: 54px; text-align: center; background: #eed8c9; font: 30px/54px var(--font-body); color: #893c2d }
+
+footer p { margin: 4px 0 0; max-width: none; font-size: clamp(20px, 1.6vw, 26px) }
+
+main { --line:#48283838; display:grid; height:100dvh; grid-template-rows:auto minmax(0,1fr); grid-template-columns:50% 50%; background:#fff6e9; transition:background .5s,color .5s }
+article { padding-left:5vw }
+
+
+.night { --line:#eee5ff42; background:#211b37; color:#fff1df }
+.night p { color:#d5c7d9 }
+.night :is(em,button:hover,button[aria-pressed=true]) { color:#ffac98 }
+aside {
+  grid-area:1 / 2 / 3;
+  display:grid;
+  min-height:0;
+  grid-template-rows:minmax(0,2fr) minmax(0,1fr);
+  border-left:1px solid var(--line);
+}
+footer {
+  display:flex;
+  align-items:safe center;
+  gap:clamp(16px,2vw,32px);
+  padding:clamp(16px,4vh,48px) 5vw;
+  border-top:1px solid var(--line);
+  overflow:auto;
+}
+footer h2 { font-size:clamp(18px,1.7vw,32px); letter-spacing:-.04em }
+footer p { margin-top:10px; max-width:38em; line-height:1.2 }
+article, footer { overscroll-behavior:contain; scrollbar-width:thin; overflow-wrap:anywhere }
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  main { grid-template-columns:100%; grid-template-rows:auto minmax(0, 60dvh) minmax(0,1fr) }
+  aside { grid-area:2 / 1; border-left:0; border-block:1px solid var(--line) }
+  footer { padding:12px 5vw; gap:12px }
+  footer h2 { font-size:21px }
+  footer p { font-size:18px; line-height:1.1; margin-top:4px }
+  .avatar { width:38px; font-size:22px; line-height:38px }
+  article { padding:3dvh 6vw }
+  h1 { font-size:min(6.7vw,5dvh) }
+  p { margin:16px 0 }
+} 
+@media (max-height:520px) {
+  footer { padding:10px }
+  footer p { font-size:18px }
+  .avatar { display:none }
+}
+
+
+nav {
+  --bar: clamp(52px, 8dvh, 76px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) var(--bar);
+  height: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+nav button { padding: 0; font-size: clamp(18px, 2vw, 25px) }
+nav button + button { border-left: 1px solid var(--line) }
+nav button:hover, nav button[aria-pressed=true]:not(.theme) {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.magnetic { padding: 0 }
+.magnetic > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none;
+  vertical-align: middle;
+}
+.magnetic svg { width: 20px; height: 20px }
+.theme svg { width: 25px; height: 25px }
+article .magnetic > span { padding: 10px 0 }
+.more > span { border-bottom: 1px solid }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .magnetic > span { translate: var(--shift, 0 0); transition: translate .18s ease-out }
+}

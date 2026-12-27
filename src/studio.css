@@ -1,0 +1,61 @@
+.studio { position:relative; overflow:hidden; min-height:0 }
+.studio > svg { display:block; width:100%; height:100% }
+.studio button { position:absolute; right:12px; top:12px; color:white; width:44px; height:44px; transition:transform .28s ease-out, opacity .2s }
+.wall { fill:#f9af83 }
+.side { fill:#d78669 }
+.floor { fill:#699969 }
+.sky { fill:#242252; opacity:0 }
+.orb { fill:#ffeb9e }
+.light { opacity:.22 }
+.night .wall { fill:#695184 }
+.night .side { fill:#483862 }
+.night .floor { fill:#39605c }
+.night .sky { opacity:1 }
+.night .orb { fill:#fffad2; transform:translate(33px,24px) }
+.night .cloud { opacity:.88 }
+.night .layer0 { fill:#353277 }
+.night .layer1 { fill:#504195 }
+.night .layer2 { fill:#68458f }
+.night .layer3 { fill:#9c549e }
+.night .layer4 { fill:#cc6693 }
+.night .light { opacity:.65 }
+.studio svg * { transition:fill .55s, opacity .55s }
+.clouds { animation:float 20s steps(16) infinite alternate }
+.star,.cursor { animation:blink 1.4s steps(2) infinite }
+.star:nth-child(odd) { animation-duration:2.2s }
+.bar,.sleep { transform-box:fill-box; transform-origin:bottom; animation:beat .8s steps(4) infinite alternate }
+.sleep { animation:rest 2s steps(2) infinite alternate }
+.breath { animation:move 2s steps(2) infinite alternate }
+.typing { animation:move .32s steps(2) infinite alternate }
+.zzz { animation:nap 3s steps(9) infinite }
+.studio.paused * { animation-play-state:paused }
+@keyframes float { to { transform:translateX(12px) } }
+@keyframes blink { 50% { opacity:.12 } }
+@keyframes beat { to { transform:scaleY(.2) } }
+@keyframes rest { to { transform:scaleY(.89) } }
+@keyframes move { to { transform:translateY(1.5px) } }
+@keyframes nap { to { transform:translate(-5px,-12px); opacity:0 } }
+@media(prefers-reduced-motion:reduce) {
+  .studio svg * { animation:none; transition:none }
+  .studio button { display:none }
+}
+
+
+
+
+@media (hover: hover) and (pointer: fine) {
+  .studio:not(:hover) button:not(:focus-visible) {
+    transform: translateX(140%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.studio button > span {
+  width: 100%;
+  height: 100%;
+  background: #221634aa;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+}
+.studio button:focus-visible { transition: none; outline: 2px solid white }
+
